@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedFind | Healthcare Precision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .transition-bezier {
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "secondary": "#4648d4",
+                    "error": "#ba1a1a",
+                    "surface-container": "#e5eeff",
+                    "surface-tint": "#49607e",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffdcbe",
+                    "tertiary-container": "#391e00",
+                    "on-primary-container": "#768dad",
+                    "on-surface": "#0b1c30",
+                    "outline-variant": "#c4c6ce",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-fixed-variant": "#61401c",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#e1e0ff",
+                    "primary": "#000f22",
+                    "on-tertiary-fixed": "#2c1600",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#b1c8eb",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "surface": "#f8f9ff",
+                    "on-secondary-container": "#fffbff",
+                    "on-secondary-fixed": "#07006c",
+                    "surface-variant": "#d3e4fe",
+                    "on-surface-variant": "#43474d",
+                    "on-tertiary-container": "#ae8359",
+                    "inverse-surface": "#213145",
+                    "on-primary-fixed": "#011c37",
+                    "background": "#f8f9ff",
+                    "inverse-primary": "#b1c8eb",
+                    "secondary-container": "#6063ee",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "tertiary-fixed-dim": "#eebd8f",
+                    "primary-container": "#0b2540",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed-variant": "#314865",
+                    "on-background": "#0b1c30",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#cbdbf5",
+                    "tertiary": "#1a0b00",
+                    "outline": "#74777e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "2rem",
+                    "lg": "1.5rem",
+                    "sm": "0.5rem",
+                    "md": "1rem",
+                    "xs": "0.25rem",
+                    "margin-mobile": "1rem",
+                    "margin-desktop": "2rem",
+                    "gutter": "1rem",
+                    "2xl": "3rem",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-lg": ["DM Sans"],
+                    "body-md": ["DM Sans"],
+                    "display-lg-mobile": ["Instrument Serif"],
+                    "display-lg": ["Instrument Serif"],
+                    "headline-md": ["Instrument Serif"],
+                    "label-sm": ["DM Sans"],
+                    "headline-lg": ["Instrument Serif"],
+                    "label-md": ["DM Sans"],
+                    "title-lg": ["DM Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant/30 dark:border-outline/20 shadow-sm dark:shadow-none transition-bezier duration-200">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full">
+<div class="flex items-center gap-sm cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+<h1 class="text-title-lg font-title-lg font-bold text-primary dark:text-primary-fixed-dim">MedFind</h1>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-primary dark:text-primary-fixed-dim font-label-md text-label-md hover:opacity-70" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary" href="#">Search</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary" href="#">Pharmacies</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary" href="#">About</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">notifications</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary font-label-sm">JD</div>
+</div>
+</div>
+</header>
+<main class="mt-16 pb-20 md:pb-0">
+<!-- Hero Section -->
+<section class="relative w-full min-h-[618px] flex flex-col items-center justify-center text-center px-margin-mobile md:px-margin-desktop py-2xl overflow-hidden">
+
+<div class="relative z-10 max-w-4xl mx-auto space-y-lg">
+<span class="inline-block px-4 py-1.5 rounded-full bg-secondary-fixed text-secondary font-label-sm tracking-widest">CLINICAL PRECISION</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary leading-tight">
+                    Find essential medicine <br class="hidden md:block"/> across any pharmacy.
+                </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Real-time stock tracking, certified pharmacy verification, and localized medical search powered by clinical data.
+                </p>
+<!-- Unified Search Bar -->
+<div class="w-full max-w-3xl mx-auto mt-xl glass-card rounded-2xl border border-outline-variant/30 shadow-xl p-2 flex flex-col md:flex-row items-stretch gap-2 transition-bezier">
+<div class="flex-1 flex items-center px-4 gap-3 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full py-4 text-body-md placeholder:text-outline" placeholder="Search medicines, ailments, or brands..." type="text"/>
+<button class="material-symbols-outlined text-secondary hover:scale-110 transition-transform active:text-primary">mic</button>
+</div>
+<div class="w-px bg-outline-variant/20 hidden md:block my-2"></div>
+<div class="flex items-center px-4 gap-3 bg-surface-container-low md:bg-transparent rounded-xl md:min-w-[200px]">
+<span class="material-symbols-outlined text-outline">location_on</span>
+<select class="bg-transparent border-none focus:ring-0 w-full py-4 text-body-md cursor-pointer">
+<option>Current Location</option>
+<option>San Francisco, CA</option>
+<option>New York, NY</option>
+<option>London, UK</option>
+</select>
+</div>
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-title-lg text-body-md hover:bg-primary-container transition-all active:scale-95">Find Meds</button>
+</div>
+</div>
+</section>
+<!-- Trending Medicines -->
+<section class="py-xl bg-surface">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Trending Medicines</h3>
+<p class="text-on-surface-variant text-body-md">Frequently sought treatments in your area</p>
+</div>
+<button class="text-secondary font-label-md flex items-center gap-xs hover:underline">
+                        View All <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="flex overflow-x-auto gap-md pb-md hide-scrollbar snap-x">
+<!-- Med Card 1 -->
+<div class="min-w-[280px] md:min-w-[320px] snap-start bg-surface-container-lowest rounded-2xl border border-outline-variant/10 p-md group cursor-pointer hover:shadow-lg transition-bezier duration-300">
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden mb-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A macro studio shot of white round pills neatly organized on a clean, white minimalist surface with soft cinematic lighting. The color palette is clinical and pristine, using whites and subtle shadows to evoke a sense of pharmaceutical precision and safety in a high-end medical context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIuHyQweJ8Vzs-xYw4oJFsa0uBeQlrw0XbETh8XC9d4xdz_tAHklJVk-0oEQZj0qFmLFV6keVceGcbfH1RN-2bpqfPJ1Di3bOqPro_oi9ZAHy3NsO6l9RE9-jtFyoM0op-NmTtE4W-9P2wAtZEJQJWrBtKbH3_XM3vbzI-N9mSUOLuurf63Rs_WJ4n4Hj3DLg5YisKzzEoAWEuVYY5KRJP_2fhkhLi9trZY3z4Z6rSzkx3IGui3c6PP0PR5I7ak96CLwoPvuIL7itk"/>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-secondary-container/10 text-secondary font-label-sm uppercase tracking-tighter">Antibiotics</span>
+<h4 class="font-title-lg text-title-lg text-primary mt-xs">Amoxicillin 500mg</h4>
+<div class="flex justify-between items-center mt-md">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">store</span>
+<span class="text-label-sm">12 Local Stores</span>
+</div>
+<span class="font-bold text-primary">$18.99</span>
+</div>
+</div>
+<!-- Med Card 2 -->
+<div class="min-w-[280px] md:min-w-[320px] snap-start bg-surface-container-lowest rounded-2xl border border-outline-variant/10 p-md group cursor-pointer hover:shadow-lg transition-bezier duration-300">
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden mb-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Modern medical packaging for capsules with minimalist design, sitting on a designer glass shelf. The background is a soft-focus clinical interior with cool blue and sterile white tones. Professional product photography with high-end lighting highlights the clean typography and medical branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4iZNHvB-9J9brAzSTBPmw-cziG5PsrL21JaJyqJpAqHZuuWoYn-ST0DQKUHR2ooP8C0ZaG4IF1x81s3QUVEQq4RRkuiE3DkjFmgOEHGMuYeRqxn36sv3xEWMP2hHnilzK6cND4Yz4Qn7zsucXXzyrdXYOeIEpz1Sl-JEdzxg1K8n14A_gBZ5TwN67Z2OmMjYYrxXCnkFxQGRwjK1bd9jeWuqIke0KyrQTck7l3psV4RuJ5I40fg4A_ycb_uo7IX2ZTIAWK4cZrquF"/>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-secondary-container/10 text-secondary font-label-sm uppercase tracking-tighter">Pain Relief</span>
+<h4 class="font-title-lg text-title-lg text-primary mt-xs">Ibuprofen Extra Strength</h4>
+<div class="flex justify-between items-center mt-md">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">store</span>
+<span class="text-label-sm">45 Local Stores</span>
+</div>
+<span class="font-bold text-primary">$12.50</span>
+</div>
+</div>
+<!-- Med Card 3 -->
+<div class="min-w-[280px] md:min-w-[320px] snap-start bg-surface-container-lowest rounded-2xl border border-outline-variant/10 p-md group cursor-pointer hover:shadow-lg transition-bezier duration-300">
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden mb-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Assorted pharmaceutical capsules and tablets in vibrant colors like orange and blue, captured in a high-resolution close-up on a reflective clinical surface. The image represents modern medical science with a premium, sleek aesthetic and sharp focus on the textures of the medicine." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlosWEYhxDWNLhN5tl2KSjYviQFMgQ9CYbQrgfFXplnOjGlGbVxv-L3TKOJopap_EGg9N0I58X2Ij9bkXjWiAkBJqUMYDuP-d5_KRADM442e9UTZGGeJXdV8anjuLNa_NlqKFGvKh0HatVpTHBqhNFa95-QTtxbjAksnbTfEOH6g0CJBH7NbzeMFmZLMGa7-11B8xV-UD38nA6BhMRRbqs10ADLh65YBiPjQmOaXsedcAMmsbjWyg1PWsvoFZJfpVYFEDxuXHkFZRX"/>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-secondary-container/10 text-secondary font-label-sm uppercase tracking-tighter">Wellness</span>
+<h4 class="font-title-lg text-title-lg text-primary mt-xs">Advanced Multivitamin</h4>
+<div class="flex justify-between items-center mt-md">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">store</span>
+<span class="text-label-sm">82 Local Stores</span>
+</div>
+<span class="font-bold text-primary">$24.00</span>
+</div>
+</div>
+<!-- Med Card 4 -->
+<div class="min-w-[280px] md:min-w-[320px] snap-start bg-surface-container-lowest rounded-2xl border border-outline-variant/10 p-md group cursor-pointer hover:shadow-lg transition-bezier duration-300">
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden mb-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A sterile laboratory setting featuring a brown glass medicine bottle and a precise dropper, resting on a white marble surface. The lighting is bright and ethereal, emphasizing the purity and scientific reliability of the product. The scene is composed with generous whitespace for a minimalist healthcare branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATe4OFPmbi3GKs0KQnjQq4gl65nQGSgoVBYEe7WkimnPTQVfPX4bPkGCh1L4C3Qd4PMvj6XL3X0VgS7o_8kKi9y9D57ve-QjmWZawjREof3zIv4DQyAE9rMFX2J4DxVZWPjdWlUn9F1VriSRmE1N620J3abCM0Jk6DJfbZsw81ViTjIJVPJWugj6QVSTHV55SfcuB4wVrfNC4FyVZSyIsrR2Gu2IHqtdKZTu1MBqHfLrk3ioD2UL-wx2s91K6KHfDk2IcxSboO2quC"/>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-secondary-container/10 text-secondary font-label-sm uppercase tracking-tighter">Digestive Health</span>
+<h4 class="font-title-lg text-title-lg text-primary mt-xs">Omeprazole 20mg</h4>
+<div class="flex justify-between items-center mt-md">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">store</span>
+<span class="text-label-sm">29 Local Stores</span>
+</div>
+<span class="font-bold text-primary">$31.15</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Nearby Pharmacies & Map Section -->
+<section class="py-xl">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- List Column -->
+<div class="lg:col-span-5 space-y-lg">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Nearby Pharmacies</h3>
+<p class="text-on-surface-variant text-body-md">Verified providers currently in stock</p>
+</div>
+<div class="space-y-md">
+<!-- Pharmacy Item 1 -->
+<div class="p-lg rounded-2xl border border-outline-variant/20 hover:border-secondary transition-colors cursor-pointer bg-surface-container-lowest group">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+</div>
+<div>
+<h5 class="font-title-lg text-title-lg text-primary">Wellness Apothecary</h5>
+<p class="text-on-surface-variant text-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                            0.4 miles away • Open until 10 PM
+                                        </p>
+</div>
+</div>
+<span class="text-label-sm text-on-primary-container bg-surface-container-highest px-3 py-1 rounded-full">CERTIFIED</span>
+</div>
+<div class="mt-md flex gap-sm overflow-x-auto hide-scrollbar">
+<span class="whitespace-nowrap px-3 py-1 bg-surface-container-low rounded-lg text-label-sm">Delivery Available</span>
+<span class="whitespace-nowrap px-3 py-1 bg-surface-container-low rounded-lg text-label-sm">In Stock: Amoxicillin</span>
+<span class="whitespace-nowrap px-3 py-1 bg-surface-container-low rounded-lg text-label-sm">In-store Pickup</span>
+</div>
+</div>
+<!-- Pharmacy Item 2 -->
+<div class="p-lg rounded-2xl border border-outline-variant/20 hover:border-secondary transition-colors cursor-pointer bg-surface-container-lowest group">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">vaccines</span>
+</div>
+<div>
+<h5 class="font-title-lg text-title-lg text-primary">City Care Drugs</h5>
+<p class="text-on-surface-variant text-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                            1.2 miles away • 24 Hours
+                                        </p>
+</div>
+</div>
+</div>
+<div class="mt-md flex gap-sm overflow-x-auto hide-scrollbar">
+<span class="whitespace-nowrap px-3 py-1 bg-surface-container-low rounded-lg text-label-sm">Pharmacy Care</span>
+<span class="whitespace-nowrap px-3 py-1 bg-surface-container-low rounded-lg text-label-sm">In Stock: Ibuprofen</span>
+</div>
+</div>
+<!-- Pharmacy Item 3 -->
+<div class="p-lg rounded-2xl border border-outline-variant/20 hover:border-secondary transition-colors cursor-pointer bg-surface-container-lowest group opacity-60">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-outline">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h5 class="font-title-lg text-title-lg text-primary">Northside Meds</h5>
+<p class="text-on-surface-variant text-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                            2.8 miles away • Closed
+                                        </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Column -->
+<div class="lg:col-span-7 h-[500px] lg:h-auto min-h-[400px] bg-surface-container-high rounded-3xl overflow-hidden border border-outline-variant/20 relative">
+<img class="absolute inset-0 w-full h-full object-cover filter grayscale-[40%] contrast-[90%] brightness-[1.05]" data-alt="A stylized minimalist digital map of a modern city center with soft monochromatic blue tones. Subtle glowing markers indicate pharmacy locations. The map design is clean and architectural, avoiding clutter, and aligns with a high-end health application's precision-focused visual language." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6mestJ7vNJUaZuaIvXl5D9cCjUZO7wtdVo7r1is_HNKk797laGXXbew2oYjBtY56tOVgnLartK8y8uP7EQhM0JrLoleQRJeXG3Sno042fsKroHrU0n2rNUtDkdtJe3Gz4rSG0_Ino_HEA6aNc6rotu8khf49wtRwK8bXG4JaNWm0RYSbT9zH8bGE0xonuu1inP3ye-4v1WSTk4Mcv5EfQshwi2ARU1mdGcwIzqaA_3RKW65O0OJQdIX2n-sRK0K9MHCC75qCYkel9"/>
+<!-- Map HUD -->
+<div class="absolute top-md right-md flex flex-col gap-sm">
+<button class="bg-white p-3 rounded-xl shadow-lg hover:bg-surface-container-lowest"><span class="material-symbols-outlined text-primary">add</span></button>
+<button class="bg-white p-3 rounded-xl shadow-lg hover:bg-surface-container-lowest"><span class="material-symbols-outlined text-primary">remove</span></button>
+<button class="bg-primary text-white p-3 rounded-xl shadow-lg"><span class="material-symbols-outlined">my_location</span></button>
+</div>
+<!-- Representative Pin -->
+<div class="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-12 h-12 bg-secondary rounded-full animate-ping opacity-20"></div>
+<div class="relative z-10 w-8 h-8 bg-secondary border-4 border-white rounded-full shadow-xl"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-2xl bg-surface-container-lowest">
+<div class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-xl">
+<h3 class="font-display-lg text-headline-lg text-primary">Common Inquiries</h3>
+<p class="text-on-surface-variant text-body-lg">Essential information for your medical search</p>
+</div>
+<div class="space-y-md">
+<!-- FAQ 1 -->
+<details class="group border-b border-outline-variant/30 pb-md open:pb-lg transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-title-lg text-title-lg text-primary">How do you verify pharmacy stock?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-md text-on-surface-variant text-body-md leading-relaxed">
+                            We integrate directly with pharmacy inventory management systems using HIPAA-compliant API protocols. Data is refreshed every 15 minutes to ensure high accuracy for essential treatments.
+                        </div>
+</details>
+<!-- FAQ 2 -->
+<details class="group border-b border-outline-variant/30 pb-md open:pb-lg transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-title-lg text-title-lg text-primary">Can I purchase prescriptions directly?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-md text-on-surface-variant text-body-md leading-relaxed">
+                            MedFind acts as a search and reservation engine. While you can reserve stock, final payment and prescription validation must be completed through the licensed pharmacist at the physical location or via their verified digital portal.
+                        </div>
+</details>
+<!-- FAQ 3 -->
+<details class="group border-b border-outline-variant/30 pb-md open:pb-lg transition-all">
+<summary class="flex justify-between items-center cursor-pointer list-none">
+<span class="font-title-lg text-title-lg text-primary">Is my health search data private?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-md text-on-surface-variant text-body-md leading-relaxed">
+                            Your privacy is our priority. We utilize end-to-end encryption and zero-knowledge storage for your search history. We never share individual medical search data with third-party insurers or advertisers.
+                        </div>
+</details>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-16 w-full bg-surface-container-lowest border-t border-outline-variant/30 shadow-lg">
+<a class="flex flex-col items-center justify-center bg-secondary-container/10 text-secondary rounded-xl px-3 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-sm text-label-sm">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant/20 flex flex-col gap-md p-margin-mobile md:p-margin-desktop items-center text-center">
+<div class="max-w-[1440px] w-full flex flex-col md:flex-row justify-between items-center gap-lg">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+<span class="font-headline-md text-headline-md text-primary">MedFind</span>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-colors" href="#">Medical Disclaimer</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary transition-colors" href="#">Compliance</a>
+</div>
+<div class="flex gap-md">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</button>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-lg">
+            © 2024 MedFind Healthcare. All clinical data verified by certified practitioners.
+        </p>
+</footer>
+<script>
+        // Simple scroll behavior for Navbar shadow
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+                header.classList.remove('shadow-sm');
+            } else {
+                header.classList.add('shadow-sm');
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Add subtle hover effect for cards
+        document.querySelectorAll('.snap-start').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>
